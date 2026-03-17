@@ -116,7 +116,6 @@ class VouchSystem(commands.Cog):
         
         conn = sqlite3.connect('vouch_system.db')
         c = conn.cursor()
-        # Jurus ambil 5 data terakhir
         c.execute("SELECT id, nominal, testimoni, image_url FROM vouches WHERE receiver_id = ? ORDER BY id DESC LIMIT 5", (str(target.id),))
         data = c.fetchall()
         conn.close()
@@ -128,7 +127,6 @@ class VouchSystem(commands.Cog):
         
         for row in data:
             vouch_id, nominal_idr, testi, img = row
-            # Tulis ID vouch-nya biar gampang kalau admin mau nge-delete
             isi_field = f"**Nominal:** Rp {nominal_idr:,.0f}\n**Testi:** \"{testi}\""
             if img:
                 isi_field += "\n*(Ada gambar buktinya)*"

@@ -31,10 +31,8 @@ class AdminSystem(commands.Cog):
     async def bulk_delete(self, ctx, ids: discord.Option(str, description="Contoh: 12, 15, 18 atau 12 15 18")):
         await ctx.defer()
         
-        # Jurus cuci inputan: Ganti koma jadi spasi, terus pisahin
         id_list = ids.replace(',', ' ').split()
         
-        # Saring biar yang masuk cuma angka murni
         valid_ids = [int(i) for i in id_list if i.isdigit()]
                 
         if not valid_ids:
@@ -43,10 +41,9 @@ class AdminSystem(commands.Cog):
         conn = sqlite3.connect('vouch_system.db')
         c = conn.cursor()
         
-        # Eksekusi massal pake query IN (...)
         placeholders = ', '.join('?' * len(valid_ids))
         c.execute(f"DELETE FROM vouches WHERE id IN ({placeholders})", valid_ids)
-        deleted_count = c.rowcount # Hitung berapa baris yang sukses dihapus
+        deleted_count = c.rowcount
         conn.commit()
         conn.close()
         
